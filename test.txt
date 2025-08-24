@@ -1,0 +1,250 @@
+---
+Initialize a New Repository To GitHub
+---
+git init
+git remote add origin HTTPURL # add the url from the GitHub repository
+
+git add file # stage a specific file
+git add . # stage all the changes
+
+git commit -m "Commit message"
+
+git push origin main
+
+---
+Clone A Repo from the GitHub
+---
+git clone REPOSITORY_URL
+
+git add file # stage a specific file
+git add . # stage all the changes
+
+git commit -m "Commit message"
+
+git push origin main
+
+---
+Git Basic Work Flow
+---
+git status # Know the current git status
+
+git branch #Show all the existing branch
+
+git pull # Get latest change in the GitHub and update the change in the files
+
+git fetch # Get the latest change in GitHub without update or change any files in local file
+
+
+---
+Create a New Branch and Push Into GitHub
+---
+git branch # Show the existing branches
+
+git branch new_branch_name #Create a New Branch it will atomically pull the existing files in this branch
+
+git checkout brance_name # Switch to the New Branch
+
+git add . # Add the changes into stage
+ 
+git commit -m "Complete Feature 3" #Add Commit Message
+
+git push origin -u brance_name # Upload the Branch into the GitHub
+
+
+---
+Merge A Branch with Main
+---
+git checkout main # First go to the main branch
+
+git pull origin main # Get All Update from main
+
+git merge brance_name # Merge the Branch With Main (It merge file in local but not in
+
+{
+IF ANY CONFLICT OCCUR THEN REMOVE THE CONFLICT THEN GO TH NEXT COMMAND OTHERWISE CONTINUE
+}
+
+git add . # Add the merge state that merge in local
+
+git commit -m "Commit Message" # Add Commit message and stage the merge
+
+git push origin main # Now main branch in GitHub Update and merge with the New Branch
+
+
+---
+REMOVE A BRANCH
+---
+git checkout main #Goto the main branch
+
+git branch -d brance_name #Delete the Branch from local
+git push origin --delete brance_name # Push the origin to Delete the branch from the GitHub
+
+---
+GIT PULL (Used if there is an update in main branch GitHub but not In Remote device then)
+---
+git pull origin main
+
+
+_____________________________________________________________
+
+git config --global user.name "Your Name" 
+git config --global user.email "your@email.com”
+
+==============================
+Git Exam Practice Problems (Full Set)
+==============================
+
+Problem 1: Initialize a Git repository
+-------------------------------------------------
+You started a new project in a folder called 'myproject'. Initialize Git in that folder.
+
+Solution:
+cd myproject
+git init
+
+
+Problem 2: Clone a repository
+-------------------------------------------------
+You want to clone a repository from GitHub with URL https://github.com/user/repo.git.
+
+Solution:
+git clone https://github.com/user/repo.git
+
+
+Problem 3: Create a file and push it to GitHub
+-------------------------------------------------
+You created a file test.txt. Now push it to GitHub.
+
+Solution:
+git add test.txt
+git commit -m "Add test.txt file"
+git push origin main
+
+
+Problem 4: Update a file and push changes
+-------------------------------------------------
+You edited test.txt by adding new content. Push the update.
+
+Solution:
+git add test.txt
+git commit -m "Update test.txt with new content"
+git push origin main
+
+
+Problem 5: Stage multiple files
+-------------------------------------------------
+You edited index.html and style.css. Stage them both at once.
+
+Solution:
+git add index.html style.css
+
+
+Problem 6: Stage all changes in the repo
+-------------------------------------------------
+Stage all modified and new files.
+
+Solution:
+git add .
+
+
+Problem 7: Create and switch to a new branch
+-------------------------------------------------
+You want to work on a feature called login-page.
+
+Solution:
+git branch login-page
+git checkout login-page
+# OR (newer Git)
+git switch -c login-page
+
+
+Problem 8: Merge a feature branch into main
+-------------------------------------------------
+You finished the login-page branch and now want to merge it into main.
+
+Solution:
+git checkout main
+git pull origin main
+git merge login-page
+git push origin main
+
+
+Problem 9: Check commit history
+-------------------------------------------------
+You want to see a list of all previous commits.
+
+Solution:
+git log
+
+
+Problem 10: Undo the last commit but keep changes staged
+-------------------------------------------------
+You made a commit but forgot to edit the message. Undo it.
+
+Solution:
+git reset --soft HEAD~1
+
+
+Problem 11: Discard changes in a file
+-------------------------------------------------
+You modified app.js but want to discard the changes and restore it from last commit.
+
+Solution:
+git checkout -- app.js
+# OR (newer Git)
+git restore app.js
+
+
+Problem 12: Pull the latest changes from GitHub
+-------------------------------------------------
+Your teammate updated the repo. Get the new changes.
+
+Solution:
+git pull origin main
+
+
+Problem 13: Push a new branch to GitHub
+-------------------------------------------------
+You created a branch called feature-api. Push it to GitHub.
+
+Solution:
+git push origin feature-api
+
+
+Problem 14: Delete a branch locally and remotely
+-------------------------------------------------
+You want to delete feature-api branch.
+
+Solution:
+# Delete locally
+git branch -d feature-api
+
+# Delete on GitHub
+git push origin --delete feature-api
+
+
+Problem 15: Check differences before committing
+-------------------------------------------------
+You want to see what has changed in your working directory.
+
+Solution:
+git diff
+
+
+___________________________________
+
+…or create a new repository on the command line
+echo "# testingcodechecker" >> README.md
+
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/ayaanahad/testingcodechecker.git
+git push -u origin main
+
+…or push an existing repository from the command line
+
+git remote add origin https://github.com/ayaanahad/testingcodechecker.git
+git branch -M main
+git push -u origin main
